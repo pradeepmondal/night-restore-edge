@@ -1,0 +1,49 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Testing, Linting & Caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Secrets & Environment Variables (NEVER commit API keys!)
+.env
+.env.*
+kaggle.json
+
+# Large ML Artifacts (Host weights on Hugging Face Hub, not Git)
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.onnx.data
+*.safetensors
+*.mlpackage/
+checkpoints/
+weights/
+outputs/
+predicted_images/
+submission.csv
+
+# Datasets & Experiment Logs
+data/
+dataset/
+wandb/
+
+# Local Reference Files
+kaggle_notebook/
+requirements.md
+
+# OS & Editor Files
+.DS_Store
+.vscode/
+.idea/

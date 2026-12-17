@@ -1,0 +1,47 @@
+# Controlled loss ablation: L1 + SSIM structural loss.
+# Every hyperparameter matches baseline_l1.yaml except loss weights & output paths.
+
+data:
+  train_lr_dir: data/train/train
+  train_hr_dir: data/train/gt
+  val_lr_dir: data/val/val
+  val_hr_dir: data/val/gt
+  test_dir: data/test
+  patch_size: 64
+  scale: 4
+  num_workers: 2
+
+model:
+  num_in_ch: 3
+  num_out_ch: 3
+  scale: 4
+  num_feat: 64
+  num_block: 23
+  num_grow_ch: 32
+  pretrained_url: https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
+  pretrained_path: weights/RealESRGAN_x4plus.pth
+
+loss:
+  l1_weight: 0.85
+  ssim_weight: 0.15
+
+train:
+  epochs: 70
+  batch_size: 4
+  lr: 0.0001
+  eta_min: 0.000001
+  grad_clip_norm: 1.0
+  amp: true
+  seed: 42
+  output_dir: outputs/ablation_l1_ssim
+  val_every_epochs: 1
+
+wandb:
+  enabled: false
+  project: night-restore-edge
+  run_name: rrdbnet-finetune-l1-ssim
+  log_images_every: 10
+
+hub:
+  enabled: false
+  repo_id: null
